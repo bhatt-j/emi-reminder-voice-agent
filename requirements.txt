@@ -6,6 +6,7 @@ livekit-plugins-silero
 # Config and data
 pydantic
 pydantic-settings
+python-dotenv
 gspread
 
 # Local TTS dependencies are added in the TTS step.
