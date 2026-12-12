@@ -1,0 +1,11 @@
+# Voice agent
+livekit-agents
+livekit-plugins-groq
+livekit-plugins-silero
+
+# Config and data
+pydantic
+pydantic-settings
+gspread
+
+# Local TTS dependencies are added in the TTS step.

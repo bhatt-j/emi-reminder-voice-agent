@@ -1,0 +1,25 @@
+# Secrets
+.env
+*.json.key
+service-account*.json
+credentials/
+
+# Saved chat / browser pages (may contain tokens)
+*.html
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Model caches and audio
+models/
+recordings/
+*.wav
+*.mp3
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
