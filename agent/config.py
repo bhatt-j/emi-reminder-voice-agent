@@ -38,6 +38,9 @@ class Settings(BaseSettings):
     sheet_id: str = ""
     borrowers_csv: Path = PROJECT_ROOT / "data/sample_borrowers.csv"
 
+    # Loan to call when the call request does not name one
+    loan_id: str = "LAP-GNT-0003"
+
     @property
     def use_sheets(self) -> bool:
         return bool(self.sheet_id) and self.google_service_account_file.exists()
