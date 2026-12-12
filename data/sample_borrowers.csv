@@ -1,0 +1,5 @@
+loan_id,name,phone,language,branch,rm_name,rm_phone,emi_amount,due_date,days_overdue,overdue_amount
+LAP-HYD-0001,Ramesh Reddy,+910000000001,te,Hyderabad - Kukatpally,Srinivas Rao,+910000000101,42500,2026-12-15,0,0
+LAP-VJA-0002,Lakshmi Devi,+910000000002,te,Vijayawada,Padma Kumari,+910000000102,28000,2026-12-10,2,28000
+LAP-GNT-0003,Venkatesh Naidu,+910000000003,te,Guntur,Ravi Teja,+910000000103,65000,2026-11-25,17,65000
+LAP-WGL-0004,Sridevi Goud,+910000000004,te,Warangal,Anil Kumar,+910000000104,18500,2026-12-20,0,0
