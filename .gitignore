@@ -14,8 +14,8 @@ __pycache__/
 .pytest_cache/
 
 # Model caches and audio
-models/
-recordings/
+/models/
+/recordings/
 *.wav
 *.mp3
 
