@@ -9,4 +9,8 @@ pydantic-settings
 python-dotenv
 gspread
 
-# Local TTS dependencies are added in the TTS step.
+# Local TTS (Indic Parler-TTS / MMS-TTS)
+torch
+parler-tts
+# parler-tts pulls an old protobuf that breaks LiveKit; newer works for inference
+protobuf>=5
