@@ -1,4 +1,4 @@
-"""Local Telugu text-to-speech for LiveKit, running on this machine.
+"""Local Telugu text-to-speech for LiveKit.
 
 Two open models are supported:
 - parler: AI4Bharat Indic Parler-TTS (Apache 2.0). Natural voice, slower.

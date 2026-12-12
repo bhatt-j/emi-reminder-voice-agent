@@ -1,18 +1,15 @@
-"""Minimal LiveKit voice agent: Telugu speech in, Telugu text out.
-
-Text-to-speech is added in a later step, so for now the agent's replies
-appear as text in the LiveKit playground transcript.
-
+"""emi voice agent: Telugu speech in, Telugu speech out.
 Run:  python -m agent.main dev
 """
 
 import logging
 
 from dotenv import load_dotenv
-from livekit.agents import Agent, AgentServer, AgentSession, JobContext, JobProcess, cli, room_io
+from livekit.agents import Agent, AgentServer, AgentSession, JobContext, JobProcess, cli
 from livekit.plugins import groq, silero
 
 from agent.config import PROJECT_ROOT, get_settings
+from agent.tts_local import LocalTTS
 
 # LiveKit's CLI reads LIVEKIT_URL / API key / secret from the environment.
 load_dotenv(PROJECT_ROOT / ".env")
@@ -21,11 +18,16 @@ logger = logging.getLogger("emi-agent")
 
 
 def prewarm(proc: JobProcess) -> None:
-    """Load the voice activity detector once per worker process, before calls arrive."""
+    """Load the models once per worker process, before a call arrives."""
     proc.userdata["vad"] = silero.VAD.load()
+    proc.userdata["tts"] = LocalTTS(get_settings().tts_model)
 
 
-server = AgentServer(setup_fnc=prewarm)
+server = AgentServer(
+    setup_fnc=prewarm,
+    num_idle_processes=1,  # keep one process with models loaded, ready for the next call
+    initialize_process_timeout=180,  # loading the local TTS model takes longer than the 10 s default
+)
 
 
 class ReminderAgent(Agent):
@@ -50,14 +52,11 @@ async def entrypoint(ctx: JobContext) -> None:
             api_key=settings.groq_api_key,
         ),
         llm=groq.LLM(model=settings.llm_model, api_key=settings.groq_api_key),
+        tts=ctx.proc.userdata["tts"],
         turn_handling={"turn_detection": "vad"},
     )
 
-    await session.start(
-        agent=ReminderAgent(),
-        room=ctx.room,
-        room_options=room_io.RoomOptions(audio_output=False),  # no TTS yet
-    )
+    await session.start(agent=ReminderAgent(), room=ctx.room)
     await session.generate_reply(instructions="Greet the user in Telugu and ask how they are.")
 
 
