@@ -14,3 +14,6 @@ torch
 parler-tts
 # parler-tts pulls an old protobuf that breaks LiveKit; newer works for inference
 protobuf>=5
+
+# Tests
+pytest
