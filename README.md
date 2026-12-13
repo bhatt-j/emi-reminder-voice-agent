@@ -118,7 +118,44 @@ Tests:
 
 ## Cost per minute
 
-_To be added._
+### Demo: ₹0
+
+The demo runs on open-source and open-weight models. Speech recognition and the LLM use a provider's
+free tier, text-to-speech runs on the local machine, and the voice infrastructure stays within the
+LiveKit Cloud free plan.
+
+### Production estimate
+
+For production we would use a managed setup tuned for latency and voice quality. Specific vendor
+and model choices are left out of this summary; the figures below use published list prices
+(December 2026).
+
+| Component | Basis | Cost per minute |
+|---|---|---|
+| Agent framework and real-time voice infra (LiveKit Cloud) | Agent session plus SIP telephony bridge | $0.0140 |
+| Speech-to-text (cloud API) | Borrower audio transcribed in the cloud, $0.111 per hour of audio | $0.0019 |
+| LLM (cloud API, open-weight model) | ~12,000 input and ~1,400 output tokens per minute | $0.0050 |
+| Text-to-speech (cloud API, premium low-latency voice) | ~450 Telugu characters spoken by the agent per minute | $0.0225 |
+| **Total** | | **≈ $0.043 / min (≈ ₹3.8)** |
+
+**Per call**
+
+| Call length | Cost per call | Per 1,000 calls |
+|---|---|---|
+| 2 minutes | ≈ $0.09 (≈ ₹7.6) | ≈ $87 |
+| 3 minutes | ≈ $0.13 (≈ ₹11.5) | ≈ $130 |
+
+Assumptions:
+- The agent speaks about half of each call; the borrower speaks the rest.
+- LLM usage includes the full prompt and conversation history on every turn, with no prompt caching.
+  That makes the estimate conservative.
+- Text-to-speech is about half the total, so it is the main lever on cost.
+- Exchange rate: $1 = ₹88.
+
+Not included:
+- The telecom carrier's per-minute charge for reaching Indian mobile numbers (set by the carrier
+  contract).
+- The LiveKit plan's monthly base fee (from $50/month, with 5,000 agent minutes included).
 
 ---
 
