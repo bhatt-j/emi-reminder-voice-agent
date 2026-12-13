@@ -1,0 +1,7 @@
+called_at,loan_id,status,promised_date,handoff_reason,notes
+2026-12-13T17:01:54,LAP-GNT-0003,ESCALATED,,FINANCIAL_HARDSHIP,Borrower says they don't have money right now and will pay as soon as possible
+2026-12-13T17:07:07,LAP-GNT-0003,CALLBACK,,,Call back: later today
+2026-12-13T17:10:42,LAP-GNT-0003,ALREADY_PAID,,,"Paid earlier, borrower said they have already paid"
+2026-12-13T17:15:21,LAP-GNT-0003,ESCALATED,,OTHER,Borrower seemed confused about payment details
+2026-12-13T17:16:58,LAP-GNT-0003,PROMISED_TO_PAY,2026-12-20,,Borrower confirmed identity
+2026-12-13T17:18:34,LAP-GNT-0003,ESCALATED,,DISPUTE,"Borrower says the amount due is ten thousand instead of 65,000."
