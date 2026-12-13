@@ -5,10 +5,21 @@ Run:  python -m agent.main dev
 import asyncio
 import json
 import logging
+from collections.abc import AsyncIterable
 from datetime import date
 
 from dotenv import load_dotenv
-from livekit.agents import Agent, AgentServer, AgentSession, JobContext, JobProcess, cli
+from livekit import rtc
+from livekit.agents import (
+    Agent,
+    AgentServer,
+    AgentSession,
+    JobContext,
+    JobProcess,
+    ModelSettings,
+    UserInputTranscribedEvent,
+    cli,
+)
 from livekit.plugins import groq, silero
 
 from agent.config import PROJECT_ROOT, get_settings
@@ -46,6 +57,20 @@ class ReminderAgent(Agent):
         # The agent speaks first, like an outbound call.
         await self.session.generate_reply(instructions=greeting_instruction(self.borrower))
 
+    async def tts_node(self, text: AsyncIterable[str], model_settings: ModelSettings):
+        """Log each full reply from the LLM before it is spoken, then speak it as usual."""
+
+        async def logged_text() -> AsyncIterable[str]:
+            parts: list[str] = []
+            async for chunk in text:
+                parts.append(chunk)
+                yield chunk
+            logger.info("AGENT says: %s", "".join(parts).strip())
+
+        frame: rtc.AudioFrame
+        async for frame in Agent.default.tts_node(self, logged_text(), model_settings):
+            yield frame
+
 
 def loan_id_for(ctx: JobContext, default: str) -> str:
     """The loan to call: from the call request's metadata ({"loan_id": ...}) if given."""
@@ -76,6 +101,11 @@ async def entrypoint(ctx: JobContext) -> None:
         tts=ctx.proc.userdata["tts"],
         turn_handling={"turn_detection": "vad"},
     )
+
+    @session.on("user_input_transcribed")
+    def log_user_speech(ev: UserInputTranscribedEvent) -> None:
+        if ev.is_final:
+            logger.info("USER said: %s", ev.transcript.strip())
 
     await session.start(agent=ReminderAgent(borrower, state.today), room=ctx.room)
 
